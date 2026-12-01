@@ -1,0 +1,32 @@
+# Pseudopotentials
+species calcium     /home/yyzhang/packages/ONCV/Ca_ONCV_PBE-1.2.xml
+species aluminium   /home/yyzhang/packages/ONCV/Al_ONCV_PBE-1.2.xml
+species silicon   /home/yyzhang/packages/ONCV/Si_ONCV_PBE-1.2.xml
+species oxygen   /home/yyzhang/packages/ONCV/O_ONCV_PBE-1.2.xml
+species hydrogen   /home/yyzhang/packages/ONCV/H_ONCV_PBE-1.2.xml
+# Cell and coord in bohr
+set_cell.qbox
+slab-2H.qbox
+#
+set xc PBE
+set ecut 65
+set ecutprec 5
+set wf_dyn PSDA
+set scf_tol 0.00000001
+# scf
+randomize_wf
+run 0 500
+# MD
+set atoms_dyn MD
+set thermostat BDP  # aka CSVR
+set th_temp 40
+set th_time 50      # a.u. of t
+set dt 5            # a.u. of t, 0.1 fs
+# remove center velocity
+reset_vcm
+# d3
+set DFTD_cmd dftd3 tmp.POSCAR -pbc -func pbe -bj -grad
+#
+run 1000 20
+status
+save md.xml
